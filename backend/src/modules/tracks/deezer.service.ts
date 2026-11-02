@@ -27,7 +27,6 @@ export interface DeezerTrack {
   albumCoverUrl?: string;
 }
 
-// subject requirements are quite clear
 // this wrapper fetches metadata and nothing else
 @Injectable()
 export class DeezerService {

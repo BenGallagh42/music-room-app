@@ -13,7 +13,7 @@ import type { FriendRequest, UserSummary } from '@/types/api';
 
 type Lists = { friends: UserSummary[]; requests: FriendRequest[] };
 
-// Friends tab: requests waiting for me, then my friends (V.1)
+// Friends tab: requests waiting for me, then my friends
 export default function FriendsScreen() {
 	const { showError } = useFeedback();
 	const [lists, setLists] = useState<Lists | null>(null);

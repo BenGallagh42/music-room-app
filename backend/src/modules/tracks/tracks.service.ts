@@ -236,7 +236,7 @@ export class TracksService {
       throw new NotFoundException('Room not found');
     }
 
-    // subject not clear about who can triggerNext
+    // only the room owner may trigger the next track
     if (room.ownerId !== userId) {
       throw new ForbiddenException('Only the room owner can trigger playback');
     }

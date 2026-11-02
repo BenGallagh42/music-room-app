@@ -7,25 +7,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// V.1
 enum Role {
   USER
   ADMIN
 }
 
-// V.2
 enum RoomKind {
   VOTE
   PLAYLIST
 }
 
-// V.2
 enum Visibility {
   PUBLIC
   PRIVATE
 }
 
-// V.2
 enum AccessPolicy {
   OPEN
   INVITE_ONLY
@@ -38,7 +34,6 @@ enum FriendshipStatus {
   ACCEPTED
 }
 
-// V.1
 model User {
   id                        String   @id @default(uuid())
   email                     String?  @unique
@@ -59,7 +54,7 @@ model User {
   location                  String? // friends-only
   phoneNumber               String? // friends-only
   musicPreference           Json?   // public
-  birthDate                 DateTime? // private (V.1)
+  birthDate                 DateTime? // private
 
   createdAt                 DateTime @default(now())
   updatedAt                 DateTime @updatedAt
@@ -74,7 +69,6 @@ model User {
   receivedFriendRequests Friendship[] @relation("FriendshipReceiver")
 }
 
-// V.1
 model GoogleAccount {
   id       String @id @default(uuid())
   googleId String @unique
@@ -82,7 +76,6 @@ model GoogleAccount {
   user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// V.2
 model Room {
   id           String       @id @default(uuid())
   name         String
@@ -94,7 +87,7 @@ model Room {
   ownerId String
   owner   User   @relation("RoomOwner", fields: [ownerId], references: [id], onDelete: Cascade)
 
-  // V.2.1 RESTRICTED only
+  // RESTRICTED only
   locationLat     Float?
   locationLng     Float?
   locationRadiusM Int?
@@ -113,7 +106,6 @@ model Room {
   currentTrackStartedAt DateTime?
 }
 
-// V.2.1 / V.2.3
 model RoomMember {
   roomId String
   userId String
@@ -149,7 +141,6 @@ model Track {
   @@index([roomId, position])
 }
 
-// V.2.1
 model Vote {
   id        String   @id @default(uuid())
   userId    String
@@ -162,7 +153,6 @@ model Vote {
   @@unique([userId, trackId])
 }
 
-// V.6
 model ActionLog {
   id         String   @id @default(uuid())
   userId     String?

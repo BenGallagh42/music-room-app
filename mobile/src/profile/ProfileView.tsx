@@ -19,7 +19,7 @@ type Props = {
 	action?: ReactNode;
 };
 
-// A profile grouped by who can see each part (V.1), "who can see" hints on my own only
+// A profile grouped by who can see each part, "who can see" hints on my own only
 export function ProfileView({ user, seenAs, action }: Props) {
 	const genres = user.musicPreference?.genres ?? [];
 	const self = seenAs === 'self';

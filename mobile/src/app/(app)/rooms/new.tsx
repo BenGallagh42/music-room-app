@@ -35,7 +35,7 @@ const VISIBILITY_HINT: Record<Visibility, string> = {
 	PRIVATE: 'Only people you invite can find this room.',
 };
 
-// Place and time rules exist for track votes only (V.2.1)
+// Place and time rules exist for track votes only
 function licenseOptions(kind: RoomKind) {
 	const options: { value: AccessPolicy; label: string }[] = [
 		{ value: 'OPEN', label: 'Everyone' },

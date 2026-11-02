@@ -9,7 +9,7 @@ import { useFeedback } from '@/feedback/FeedbackProvider';
 import { useSession } from '@/session/SessionProvider';
 import { colors, space, type } from '@/theme';
 
-// Links a Google account to the logged-in user (V.1). Once linked, says so instead of the button
+// Links a Google account to the logged-in user. Once linked, says so instead of the button
 export function LinkGoogle() {
 	const { user, refreshUser } = useSession();
 	const { toast } = useFeedback();

@@ -31,7 +31,7 @@ function failureMessage(error: unknown, url: string): string {
 	return `Saved, but the test failed: ${describeError(error).message}`;
 }
 
-// Backend address (V.5) and logout
+// Backend address and logout
 export default function SettingsScreen() {
 	const { ready, serverUrl, defaultUrl, isCustom, saveServerUrl, resetServerUrl } = useSettings();
 	const { status, user, signOut } = useSession();

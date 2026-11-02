@@ -27,7 +27,7 @@ function readSaved(raw: string | null): { url: string; defaultUrl: string } | nu
 	}
 }
 
-// Backend address chosen in the app (V.5), saved on the phone
+// Backend address chosen in the app, saved on the phone
 export function SettingsProvider({ children }: { children: ReactNode }) {
 	const defaultUrl = defaultServerUrl();
 	const [customUrl, setCustomUrl] = useState<string | null>(null);

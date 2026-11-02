@@ -272,7 +272,7 @@ make k6
 
 To evaluate our system capacity, we tested how many simultaneous users our backend can handle across our 3 core services (NestJS API backend, PostgreSQL database and Nginx/Redis).
 
-- Environment: local linux development (42 school workstation, x86_64 CPU, 16GB RAM).
+- Environment: local Linux development machine (x86_64 CPU, 16GB RAM).
 - Target Deployment: designed for a standard low-end cloud VPS (ex 2vCPUs, 4GB RAM).
 
 By scaling up to 400 simultaneous Virtual Users processing over 38,800 requests (~304 req/s) with 0% failure rate, our architecture easily proves it can support heavy concurrent traffic on standard cloud hardware.

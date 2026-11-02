@@ -1,12 +1,12 @@
 # Frontend
 
-`mobile/`: React Native + Expo (SDK 58), iOS and Android, runs in Expo Go. The app is a remote control (V.5): no data of its own, everything is stored and decided by the backend.
+`mobile/`: React Native + Expo (SDK 58), iOS and Android, runs in Expo Go. The app is a remote control: no data of its own, everything is stored and decided by the backend.
 
 ## Run
 
 - `make` at the root: backend, database, public link, then the Expo QR code. Scan it with Expo Go, or press `i` for the iOS simulator
 - test accounts: `user1@test.com` ... `user50@test.com`, password `password123` (also printed above the QR code)
-- the backend address can be changed in the app (Server settings, V.5)
+- the backend address can be changed in the app (Server settings)
 - iPhone: Expo Go and the Expo CLI have to be signed in to the same Expo account, once per Mac: `cd mobile && npx expo login`. The iOS Simulator and Android don't need it
 - tunnel mode: `r`, fast refresh and `j` never reach the app. Reload by hand: Cmd+R in the simulator (Cmd+D then Reload), shake a phone
 - every `make` gives the backend a new public address, so you're logged out once (a login only goes back to the server that issued it)
@@ -30,13 +30,13 @@
 | **react-native-reanimated** | Animations off the main thread |
 | **react-native-gesture-handler** | Drag and drop in playlists |
 | **react-native-svg** | The animated logo at launch |
-| **expo-device / expo-constants** | Phone model and app version for the backend logs (V.6) |
+| **expo-device / expo-constants** | Phone model and app version for the backend logs |
 | **Jest + React Native Testing Library** | Tests, written the way a user uses the app (find the button by its name, press it) |
 
 ## How it works
 
 ### Talking to the backend
-- every call goes through one function: login token, 10 s timeout, and 3 headers on every request and on the live connection: `x-platform`, `x-device`, `x-app-version`. The backend logs every action with them (V.6) → [`client.ts request()`](../mobile/src/api/client.ts#L41-L80), [`deviceHeaders.ts`](../mobile/src/lib/deviceHeaders.ts#L6-L12), [`SocketProvider.tsx`](../mobile/src/socket/SocketProvider.tsx#L25-L29), [`log.interceptor.ts`](../backend/src/common/interceptors/log.interceptor.ts#L35)
+- every call goes through one function: login token, 10 s timeout, and 3 headers on every request and on the live connection: `x-platform`, `x-device`, `x-app-version`. The backend logs every action with them → [`client.ts request()`](../mobile/src/api/client.ts#L41-L80), [`deviceHeaders.ts`](../mobile/src/lib/deviceHeaders.ts#L6-L12), [`SocketProvider.tsx`](../mobile/src/socket/SocketProvider.tsx#L25-L29), [`log.interceptor.ts`](../backend/src/common/interceptors/log.interceptor.ts#L35)
 - errors come back as `ApiError` (the server said no) or `NetworkError` (no answer) → [`errors.ts`](../mobile/src/api/errors.ts)
 - `describeError()` turns them into a title, a plain sentence and what to do next (open settings, phone settings, try again) → [`describeError()`](../mobile/src/feedback/describeError.ts#L140-L158), [`showError()`](../mobile/src/feedback/FeedbackProvider.tsx#L49-L68)
 
@@ -51,7 +51,7 @@
 - profile and friends don't use it: the friends tab reloads each time it opens
 - the On air badge shows the connection. After a drop the app reconnects, joins again and reloads the room → [`OnAirBadge.tsx`](../mobile/src/components/OnAirBadge.tsx#L5-L16), [`ConnectionWatcher.tsx`](../mobile/src/socket/ConnectionWatcher.tsx#L6-L24), [`useRoomTracks.ts reconnect`](../mobile/src/socket/useRoomTracks.ts#L45-L48)
 
-### Rooms (V.2.1, V.2.3)
+### Rooms
 - create: kind (Track vote / Playlist), who can see it (Public by default / Private), who can vote or edit (Everyone by default / Invited / Place and time, votes only) → [`new.tsx`](../mobile/src/app/%28app%29/rooms/new.tsx#L56-L206), [`roomForm.ts defaults`](../mobile/src/rooms/roomForm.ts#L26-L38), [`roomForm.ts checks`](../mobile/src/rooms/roomForm.ts#L49-L82)
 - place and time: the owner's position, a radius (100 m, 300 m, 1 km) and opening hours. The phone's position is sent with each vote or added track (`?lat=&lng=`), the backend checks distance and time → [`new.tsx locate()`](../mobile/src/app/%28app%29/rooms/new.tsx#L76-L86), [`location.ts`](../mobile/src/lib/location.ts#L13-L22), [`[id].tsx vote`](../mobile/src/app/%28app%29/rooms/%5Bid%5D.tsx#L98), [`add-track.tsx`](../mobile/src/app/%28app%29/rooms/add-track.tsx#L40), [`access.guard.ts`](../backend/src/modules/rooms/guards/access.guard.ts#L45-L87)
 - private rooms only exist for their owner and invited people; people who can see a room but not take part (public room, "Invited" rule, not invited) see the list without the buttons → [`visibility.guard.ts`](../backend/src/modules/rooms/guards/visibility.guard.ts#L13-L36), [`roomAccess.ts`](../mobile/src/rooms/roomAccess.ts#L4-L8), [`[id].tsx`](../mobile/src/app/%28app%29/rooms/%5Bid%5D.tsx#L181-L188)
@@ -62,12 +62,12 @@
 - the search goes through our backend (`/rooms/:id/tracks/search`), which asks Deezer's public API → [`tracks.ts searchTracks`](../mobile/src/api/tracks.ts#L19-L21), [`deezer.service.ts`](../backend/src/modules/tracks/deezer.service.ts#L60-L77)
 - adding a track sends only its Deezer id, the backend fetches and stores the details → [`add-track.tsx add()`](../mobile/src/app/%28app%29/rooms/add-track.tsx#L35-L48), [`tracks.service.ts addTrack`](../backend/src/modules/tracks/tracks.service.ts#L21-L56)
 
-### Votes (V.2.1)
+### Votes
 - the vote pill changes at once, then the call goes out. Refused (too far, closed): the reason is shown and the pill goes back → [`[id].tsx toggleVote()`](../mobile/src/app/%28app%29/rooms/%5Bid%5D.tsx#L91-L110), [`VoteButton`](../mobile/src/app/%28app%29/rooms/%5Bid%5D.tsx#L293-L329)
 - one vote per person and track, counted by the server in a transaction; the list comes back sorted by votes for everyone → [`tracks.service.ts voteForTrack`](../backend/src/modules/tracks/tracks.service.ts#L77-L102), [`tracks.service.ts getQueue`](../backend/src/modules/tracks/tracks.service.ts#L128-L153)
 - the server also says which tracks I voted for, so votes are still there after leaving the room → [`useRoomTracks.ts`](../mobile/src/socket/useRoomTracks.ts#L21-L34)
 
-### Playlist editing (V.2.3)
+### Playlist editing
 - hold the handle, drag: the other rows slide aside, the page stops scrolling → [`PlaylistEditor.tsx drag`](../mobile/src/rooms/PlaylistEditor.tsx#L102-L124)
 - the move shows at once, the app sends "put this track after that one" (`afterTrackId`). Refused: the list reloads from the server → [`[id].tsx move()`](../mobile/src/app/%28app%29/rooms/%5Bid%5D.tsx#L120-L133)
 - the server gives the track a position between its 2 neighbours (only that track changes), retries on conflict, and sends the final order to everyone → [`tracks.service.ts reorderTrack`](../backend/src/modules/tracks/tracks.service.ts#L155-L192), [`index.util.ts`](../backend/src/modules/tracks/utils/index.util.ts#L4-L21)
@@ -80,7 +80,7 @@
 - the owner starts and skips tracks (backend rule); when a preview ends, the owner's phone moves the room on → [`advance()`](../mobile/src/player/NowPlaying.tsx#L107-L120), [`NowPlaying.tsx auto next`](../mobile/src/player/NowPlaying.tsx#L122-L127)
 - mute only affects my phone → [`mute`](../mobile/src/player/NowPlaying.tsx#L130-L138)
 
-### Account, profile, friends, Google (V.1)
+### Account, profile, friends, Google
 - sign up, 6-digit email code, log in (refused until the email is verified), forgot password with a code → [`register.tsx`](../mobile/src/app/%28auth%29/register.tsx), [`verify-email.tsx`](../mobile/src/app/%28auth%29/verify-email.tsx), [`login.tsx`](../mobile/src/app/%28auth%29/login.tsx), [`forgot-password.tsx`](../mobile/src/app/%28auth%29/forgot-password.tsx), [`reset-password.tsx`](../mobile/src/app/%28auth%29/reset-password.tsx)
 - profile: public (name, bio, music genres), friends only (location, phone), private (birth date) → [`ProfileView.tsx`](../mobile/src/profile/ProfileView.tsx), [`edit.tsx`](../mobile/src/app/%28app%29/profile/edit.tsx), [`GenrePicker.tsx`](../mobile/src/profile/GenrePicker.tsx)
 - friends: search people, send and accept requests → [`friends/index.tsx`](../mobile/src/app/%28app%29/friends/index.tsx), [`friends/search.tsx`](../mobile/src/app/%28app%29/friends/search.tsx), [`friends/[id].tsx`](../mobile/src/app/%28app%29/friends/%5Bid%5D.tsx)
