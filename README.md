@@ -1,5 +1,7 @@
 # Music Room
 
+[![CI](https://github.com/BenGallagh42/music-room-app/actions/workflows/ci.yml/badge.svg)](https://github.com/BenGallagh42/music-room-app/actions/workflows/ci.yml)
+
 A mobile app to share music live with the people around you, backed by an API that holds all the data. Built by a team of four (see Team).
 
 Two services:
@@ -121,3 +123,7 @@ Builds and starts the backend, creates the database and the test accounts, opens
 - [`docs/BACKEND.md`](docs/BACKEND.md): API, database, auth, real time, concurrency, logs, load test
 - [`docs/FRONTEND.md`](docs/FRONTEND.md): the app, how each feature works (with links to the code), working in the code
 - Swagger: `http://localhost:8080/docs`
+
+## License
+
+MIT, see [LICENSE](LICENSE).
