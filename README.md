@@ -9,6 +9,12 @@ Two services:
 - **Music Track Vote**: people at a party or an event suggest tracks and vote. The most voted track goes up the list and plays first
 - **Music Playlist Editor**: a playlist several people edit at the same time, in real time
 
+<p align="center">
+  <img src="docs/screenshots/rooms.png" alt="Room list: Track Vote rooms and shared playlists" width="250">
+  <img src="docs/screenshots/track-vote.png" alt="Track Vote room: the most voted track plays next" width="250">
+  <img src="docs/screenshots/playlist.png" alt="Playlist Editor: tracks anyone in the room can add, remove and reorder" width="250">
+</p>
+
 ## Team
 
 - **Tony** ([42Monkey](https://github.com/42Monkey)): backend base, security, tests, load tests
